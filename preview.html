@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aaxion · GitHub profile preview</title>
+<style>
+  :root{color-scheme:dark;--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--border:#3d444d;--card:#151b23}
+  :root[data-theme=light]{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--border:#d1d9e0;--card:#f6f8fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+  .bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;border-bottom:1px solid var(--border);background:var(--bg)}
+  .bar b{font-weight:600}
+  .switch{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .switch button{border:0;padding:5px 12px;background:transparent;color:var(--muted);font:inherit;cursor:pointer}
+  .switch button[aria-pressed=true]{background:var(--card);color:var(--fg)}
+  .layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:32px 24px}
+  .avatar{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;font-size:64px;color:var(--muted)}
+  .side h1{margin:16px 0 0;font-size:24px;line-height:1.25;font-weight:600}
+  .side .login{font-size:20px;font-weight:300;color:var(--muted)}
+  .side p{margin:16px 0}
+  .readme{border:1px solid var(--border);border-radius:6px;padding:24px}
+  .readme .crumb{font-size:12px;color:var(--muted);margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .row{display:flex;margin:0 0 16px}
+  .row a{display:block}
+  .row img{display:block;width:100%;height:auto}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}.side{display:flex;gap:16px;align-items:center}.avatar{width:72px;font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>Preview</b> · github.com/aaxion</span>
+<div class="switch" role="group" aria-label="Theme"><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div></div>
+<div class="layout">
+<aside class="side"><div class="avatar">A</div><div><h1>Abdullah</h1><div class="login">aaxion</div><p>helping a billion people find work they love</p></div></aside>
+<main><div class="readme"><p class="crumb">aaxion / README.md</p>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-name="header" src="profile/generated/header-dark.svg?v=02f6803e2c" alt="Abdullah Atif"></a></div>
+<div class="row"><a href="https://yaralabs.org" style="width:50%"><img data-name="project-1" src="profile/generated/project-1-dark.svg?v=02f6803e2c" alt="Yara Labs: The infrastructure to power billions of hires."></a><a href="https://yara.so" style="width:50%"><img data-name="project-2" src="profile/generated/project-2-dark.svg?v=02f6803e2c" alt="Yara: An AI agent that helps companies find talent and people find their dream jobs."></a></div>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-name="writing" src="profile/generated/writing-dark.svg?v=02f6803e2c" alt="Writing"></a></div>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:25%"><img data-name="link-1" src="profile/generated/link-1-dark.svg?v=02f6803e2c" alt="Website"></a><a href="https://x.com/abdullahatiff" style="width:25%"><img data-name="link-2" src="profile/generated/link-2-dark.svg?v=02f6803e2c" alt="X"></a><a href="https://www.linkedin.com/in/abdullahatif/" style="width:25%"><img data-name="link-3" src="profile/generated/link-3-dark.svg?v=02f6803e2c" alt="LinkedIn"></a><a href="mailto:abdullah@yara.so" style="width:25%"><img data-name="link-4" src="profile/generated/link-4-dark.svg?v=02f6803e2c" alt="Email"></a></div>
+</div></main>
+</div>
+<script>
+  const setTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll('img[data-name]').forEach((img) => {
+      img.src = 'profile/generated/' + img.dataset.name + '-' + t + '.svg?v=02f6803e2c';
+    });
+    document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
+  };
+  document.querySelectorAll('.switch button').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  setTheme(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
+</body>
+</html>
