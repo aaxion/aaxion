@@ -8,7 +8,7 @@
 // brand: Inter only, one serif accent word, ink on white, rounded islands and pills.
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -446,9 +446,13 @@ ${icon(link.icon, cx, (h - iconSize) / 2, iconSize, "var(--text1)")}
 // ---------- build ----------
 
 const cards = []; // { name, href, width, alt, row? }
+for (const f of readdirSync(OUT)) if (f.endsWith(".svg")) rmSync(join(OUT, f));
 function emit(name, render, meta) {
-  for (const theme of ["light", "dark"]) writeFileSync(join(OUT, `${name}-${theme}.svg`), render(theme));
-  cards.push({ name, ...meta });
+  const out = { light: render("light"), dark: render("dark") };
+  const hash = createHash("sha1").update(out.light).update(out.dark).digest("hex").slice(0, 8);
+  const file = (t) => `${name}-${t}-${hash}.svg`;
+  for (const t of ["light", "dark"]) writeFileSync(join(OUT, file(t)), out[t]);
+  cards.push({ name, light: file("light"), dark: file("dark"), ...meta });
 }
 
 emit("header", header, { href: config.profile.siteUrl, width: "100%", alt: config.profile.name });
@@ -465,14 +469,10 @@ config.links.forEach((link, i) =>
   emit(`link-${i + 1}`, (t) => linkPill(link, i, t), { href: link.url, width: "25%", alt: link.label, row: "links" }),
 );
 
-// Cache-buster so GitHub's image proxy picks up new versions.
-const version = createHash("sha1")
-  .update(cards.map((c) => readFileSync(join(OUT, `${c.name}-dark.svg`))).join(""))
-  .digest("hex")
-  .slice(0, 10);
+const version = createHash("sha1").update(cards.map((c) => c.dark).join()).digest("hex").slice(0, 10);
 
 function picture(c) {
-  const src = (t) => `./profile/generated/${c.name}-${t}.svg?v=${version}`;
+  const src = (t) => `./profile/generated/${c[t]}`;
   return `<a href="${esc(c.href)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${src("dark")}"><source media="(prefers-color-scheme: light)" srcset="${src("light")}"><img src="${src("dark")}" width="${c.width}" alt="${esc(c.alt)}"></picture></a>`;
 }
 
@@ -498,7 +498,7 @@ const previewCards = groups
       `<div class="row">${g.items
         .map(
           (c) =>
-            `<a href="${esc(c.href)}" style="width:${c.width}"><img data-name="${c.name}" src="profile/generated/${c.name}-dark.svg?v=${version}" alt="${esc(c.alt)}"></a>`,
+            `<a href="${esc(c.href)}" style="width:${c.width}"><img data-light="${c.light}" data-dark="${c.dark}" src="profile/generated/${c.dark}" alt="${esc(c.alt)}"></a>`,
         )
         .join("")}</div>`,
   )
@@ -547,8 +547,8 @@ ${previewCards}
 <script>
   const setTheme = (t) => {
     document.documentElement.dataset.theme = t;
-    document.querySelectorAll('img[data-name]').forEach((img) => {
-      img.src = 'profile/generated/' + img.dataset.name + '-' + t + '.svg?v=${version}';
+    document.querySelectorAll('img[data-dark]').forEach((img) => {
+      img.src = 'profile/generated/' + img.dataset[t];
     });
     document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
   };

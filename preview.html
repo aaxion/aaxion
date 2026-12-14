@@ -33,17 +33,17 @@
 <div class="layout">
 <aside class="side"><div class="avatar">A</div><div><h1>Abdullah</h1><div class="login">aaxion</div><p>helping a billion people find work they love</p></div></aside>
 <main><div class="readme"><p class="crumb">aaxion / README.md</p>
-<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-name="header" src="profile/generated/header-dark.svg?v=56178e2a6e" alt="Abdullah Atif"></a></div>
-<div class="row"><a href="https://yaralabs.org" style="width:50%"><img data-name="project-1" src="profile/generated/project-1-dark.svg?v=56178e2a6e" alt="Yara Labs: The infrastructure to power billions of hires."></a><a href="https://yara.so" style="width:50%"><img data-name="project-2" src="profile/generated/project-2-dark.svg?v=56178e2a6e" alt="Yara: An AI agent that helps companies find talent and people find their dream jobs."></a></div>
-<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-name="writing" src="profile/generated/writing-dark.svg?v=56178e2a6e" alt="Writing"></a></div>
-<div class="row"><a href="https://www.abdullahatif.com" style="width:25%"><img data-name="link-1" src="profile/generated/link-1-dark.svg?v=56178e2a6e" alt="Website"></a><a href="https://x.com/abdullahatiff" style="width:25%"><img data-name="link-2" src="profile/generated/link-2-dark.svg?v=56178e2a6e" alt="X"></a><a href="https://www.linkedin.com/in/abdullahatif/" style="width:25%"><img data-name="link-3" src="profile/generated/link-3-dark.svg?v=56178e2a6e" alt="LinkedIn"></a><a href="mailto:abdullah@yara.so" style="width:25%"><img data-name="link-4" src="profile/generated/link-4-dark.svg?v=56178e2a6e" alt="Email"></a></div>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-light="header-light-777daa30.svg" data-dark="header-dark-777daa30.svg" src="profile/generated/header-dark-777daa30.svg" alt="Abdullah Atif"></a></div>
+<div class="row"><a href="https://yaralabs.org" style="width:50%"><img data-light="project-1-light-145d9afb.svg" data-dark="project-1-dark-145d9afb.svg" src="profile/generated/project-1-dark-145d9afb.svg" alt="Yara Labs: The infrastructure to power billions of hires."></a><a href="https://yara.so" style="width:50%"><img data-light="project-2-light-483247ce.svg" data-dark="project-2-dark-483247ce.svg" src="profile/generated/project-2-dark-483247ce.svg" alt="Yara: An AI agent that helps companies find talent and people find their dream jobs."></a></div>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:100%"><img data-light="writing-light-fa753ba2.svg" data-dark="writing-dark-fa753ba2.svg" src="profile/generated/writing-dark-fa753ba2.svg" alt="Writing"></a></div>
+<div class="row"><a href="https://www.abdullahatif.com" style="width:25%"><img data-light="link-1-light-cdf32575.svg" data-dark="link-1-dark-cdf32575.svg" src="profile/generated/link-1-dark-cdf32575.svg" alt="Website"></a><a href="https://x.com/abdullahatiff" style="width:25%"><img data-light="link-2-light-fe71e6b2.svg" data-dark="link-2-dark-fe71e6b2.svg" src="profile/generated/link-2-dark-fe71e6b2.svg" alt="X"></a><a href="https://www.linkedin.com/in/abdullahatif/" style="width:25%"><img data-light="link-3-light-e889e1e8.svg" data-dark="link-3-dark-e889e1e8.svg" src="profile/generated/link-3-dark-e889e1e8.svg" alt="LinkedIn"></a><a href="mailto:abdullah@yara.so" style="width:25%"><img data-light="link-4-light-7b34f9fa.svg" data-dark="link-4-dark-7b34f9fa.svg" src="profile/generated/link-4-dark-7b34f9fa.svg" alt="Email"></a></div>
 </div></main>
 </div>
 <script>
   const setTheme = (t) => {
     document.documentElement.dataset.theme = t;
-    document.querySelectorAll('img[data-name]').forEach((img) => {
-      img.src = 'profile/generated/' + img.dataset.name + '-' + t + '.svg?v=56178e2a6e';
+    document.querySelectorAll('img[data-dark]').forEach((img) => {
+      img.src = 'profile/generated/' + img.dataset[t];
     });
     document.querySelectorAll('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === t)));
   };
